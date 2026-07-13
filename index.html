@@ -171,6 +171,14 @@
   .quote-form .full{margin-bottom:14px;}
   .quote-form .btn{width:100%;margin-top:6px;}
   .form-note{font-size:11.5px;color:var(--grey);margin-top:10px;text-align:center;}
+  .form-status{font-size:12px;margin-top:10px;text-align:center;display:none;}
+  .form-status.is-visible{display:block;}
+  .form-status.is-error{color:#b42318;}
+  .form-status.is-success{color:#0f7a35;}
+  .form-success{
+    text-align:center;padding:24px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;
+    color:var(--navy);font-weight:700;
+  }
 
   /* FOOTER */
   footer{background:var(--navy-dark);color:#aebbd1;padding:50px 0 0;}
@@ -477,7 +485,9 @@
           <div><h4>Response Time</h4><p>Quotes within 24 hours on business days</p></div>
         </div>
       </div>
-      <form class="quote-form" action="mailto:sales@dtbterraforce.com" method="post" enctype="text/plain">
+      <form class="quote-form" id="quote-form">
+        <input type="hidden" name="_subject" value="New inquiry from dtbterraforce.com">
+        <input type="hidden" name="_template" value="table">
         <div class="row">
           <div>
             <label>Full Name</label>
@@ -507,7 +517,8 @@
           <textarea name="message" placeholder="Quantity needed, target price, shipping destination..."></textarea>
         </div>
         <button type="submit" class="btn btn-primary">Send Inquiry</button>
-        <p class="form-note">This form opens your email client. For a live website, connect it to a form backend (e.g. Formspree) or your CRM inbox.</p>
+        <p class="form-note">Your inquiry is submitted directly to our sales inbox.</p>
+        <p class="form-status" id="form-status" aria-live="polite"></p>
       </form>
     </div>
   </div>
@@ -567,6 +578,47 @@
       if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}
     });
   });
+
+  const quoteForm = document.getElementById('quote-form');
+  const formStatus = document.getElementById('form-status');
+
+  if (quoteForm && formStatus) {
+    quoteForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const submitButton = quoteForm.querySelector('button[type="submit"]');
+      const payload = Object.fromEntries(new FormData(quoteForm).entries());
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Submitting...';
+      formStatus.className = 'form-status is-visible';
+      formStatus.textContent = 'Submitting your inquiry...';
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/sales@dtbterraforce.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.success === 'false' || result.success === false) {
+          throw new Error(result.message || 'Submission failed');
+        }
+
+        quoteForm.innerHTML = '<p class="form-success">Thank you. Submission success.</p>';
+      } catch (error) {
+        formStatus.className = 'form-status is-visible is-error';
+        formStatus.textContent = 'Submission failed. Please try again or email sales@dtbterraforce.com.';
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send Inquiry';
+      }
+    });
+  }
 </script>
 
 </body>
