@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTB Terra Force | Aftermarket Heavy Equipment Parts</title>
+<style>
+  :root{
+    --navy:#1f3864;
+    --navy-dark:#162845;
+    --accent:#c8762a;
+    --accent-dark:#a8601f;
+    --light:#f3f6fa;
+    --line:#e1e7ee;
+    --grey:#5b6675;
+    --text:#1c2430;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text);
+    line-height:1.6;
+    background:#fff;
+  }
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img,svg{display:block;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+  section{padding:72px 0;}
+  h1,h2,h3{font-weight:700;color:var(--navy);}
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:1.5px;font-size:13px;
+    font-weight:700;color:var(--accent);margin-bottom:10px;display:block;
+  }
+  .section-title{font-size:30px;margin-bottom:14px;}
+  .section-sub{color:var(--grey);max-width:620px;margin-bottom:40px;font-size:15px;}
+  .btn{
+    display:inline-block;padding:13px 28px;border-radius:4px;font-weight:600;
+    font-size:14px;letter-spacing:.3px;cursor:pointer;border:2px solid transparent;
+    transition:all .15s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{background:var(--accent-dark);}
+  .btn-outline{border-color:#fff;color:#fff;}
+  .btn-outline:hover{background:#fff;color:var(--navy);}
+  .btn-navy{background:var(--navy);color:#fff;}
+  .btn-navy:hover{background:var(--navy-dark);}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:100;background:#fff;
+    border-bottom:1px solid var(--line);
+  }
+  .topbar{
+    background:var(--navy-dark);color:#cfd9e8;font-size:12.5px;
+  }
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding:7px 24px;}
+  .topbar .contact-info{display:flex;gap:22px;}
+  .topbar .lang-switch select{
+    background:transparent;color:#cfd9e8;border:none;font-size:12.5px;cursor:pointer;
+  }
+  .topbar .lang-switch select option{color:#222;}
+  nav.mainnav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .logo{display:flex;flex-direction:column;line-height:1.1;}
+  .logo .name{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:.5px;}
+  .logo .name span{color:var(--accent);}
+  .logo .tagline{font-size:10.5px;color:var(--grey);letter-spacing:1px;text-transform:uppercase;margin-top:3px;}
+  .navlinks{display:flex;gap:34px;align-items:center;}
+  .navlinks a{font-size:14.5px;font-weight:600;color:var(--text);}
+  .navlinks a:hover{color:var(--accent);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .menu-toggle{display:none;font-size:24px;background:none;border:none;cursor:pointer;color:var(--navy);}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 100%);
+    color:#fff;padding:90px 0 70px;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-80px;top:-80px;width:420px;height:420px;
+    border-radius:50%;background:rgba(200,118,42,.12);
+  }
+  .hero .wrap{position:relative;z-index:2;display:flex;gap:40px;align-items:center;}
+  .hero-text{flex:1.1;}
+  .hero-text .eyebrow{color:#e3a45f;}
+  .hero-text h1{color:#fff;font-size:40px;line-height:1.25;margin-bottom:18px;}
+  .hero-text p{color:#c4cee0;font-size:16px;max-width:480px;margin-bottom:30px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .trust-strip{background:#fff;border-bottom:1px solid var(--line);}
+  .trust-strip .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:22px 24px;}
+  .trust-item{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--navy);font-weight:600;}
+  .trust-item svg{flex-shrink:0;}
+
+  /* EQUIPMENT TYPES */
+  .eq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .eq-card{
+    border:1px solid var(--line);border-radius:8px;padding:26px 18px;text-align:center;
+    transition:all .15s ease;cursor:pointer;
+  }
+  .eq-card:hover{border-color:var(--accent);box-shadow:0 6px 18px rgba(31,56,100,.08);transform:translateY(-2px);}
+  .eq-card .icon{
+    width:54px;height:54px;border-radius:50%;background:var(--light);margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .eq-card h3{font-size:15px;margin-bottom:4px;}
+  .eq-card p{font-size:12.5px;color:var(--grey);}
+
+  /* PRODUCTS */
+  .products{background:var(--light);}
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .product-card{
+    background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    transition:box-shadow .15s ease;
+  }
+  .product-card:hover{box-shadow:0 10px 24px rgba(31,56,100,.1);}
+  .product-body{padding:16px 16px 18px;}
+  .product-body .ref{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:6px;}
+  .product-body h4{font-size:14.5px;color:var(--navy);margin-bottom:8px;min-height:38px;}
+  .product-body .meta{font-size:12px;color:var(--grey);margin-bottom:14px;}
+  .product-body .meta div{margin-bottom:2px;}
+  .quote-link{font-size:13px;font-weight:700;color:var(--navy);border-top:1px dashed var(--line);padding-top:12px;display:block;}
+  .quote-link:hover{color:var(--accent);}
+  .products-footer{text-align:center;margin-top:36px;}
+
+  /* WHY US */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+  .why-item .num{font-size:13px;color:var(--accent);font-weight:800;margin-bottom:10px;}
+  .why-item h3{font-size:16.5px;margin-bottom:8px;}
+  .why-item p{font-size:13.5px;color:var(--grey);}
+
+  /* QUALITY */
+  .quality{background:var(--navy);color:#fff;}
+  .quality .section-title, .quality .eyebrow{color:#fff;}
+  .quality .eyebrow{color:#e3a45f;}
+  .quality .section-sub{color:#c4cee0;}
+  .quality-grid{display:grid;grid-template-columns:1fr;gap:50px;align-items:center;max-width:760px;}
+  .quality-list li{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start;}
+  .quality-list .check{
+    width:24px;height:24px;border-radius:50%;background:var(--accent);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .quality-list h4{font-size:15px;margin-bottom:3px;}
+  .quality-list p{font-size:13px;color:#c4cee0;}
+
+  /* MARKETS */
+  .markets{background:var(--light);}
+  .market-tags{display:flex;flex-wrap:wrap;gap:10px;}
+  .market-tags span{
+    background:#fff;border:1px solid var(--line);padding:9px 16px;border-radius:20px;
+    font-size:13px;color:var(--navy);font-weight:600;
+  }
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;}
+  .contact-info h3{font-size:18px;margin-bottom:18px;}
+  .info-row{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start;}
+  .info-row .ic{
+    width:38px;height:38px;border-radius:50%;background:var(--light);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .info-row h4{font-size:13.5px;color:var(--navy);margin-bottom:2px;}
+  .info-row p{font-size:13.5px;color:var(--grey);}
+  form.quote-form{background:var(--light);border:1px solid var(--line);border-radius:8px;padding:28px;}
+  .quote-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  .quote-form label{font-size:12.5px;font-weight:700;color:var(--navy);display:block;margin-bottom:6px;}
+  .quote-form input,.quote-form select,.quote-form textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:4px;font-size:13.5px;
+    font-family:inherit;background:#fff;
+  }
+  .quote-form textarea{resize:vertical;min-height:90px;}
+  .quote-form .full{margin-bottom:14px;}
+  .quote-form .btn{width:100%;margin-top:6px;}
+  .form-note{font-size:11.5px;color:var(--grey);margin-top:10px;text-align:center;}
+
+  /* FOOTER */
+  footer{background:var(--navy-dark);color:#aebbd1;padding:50px 0 0;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .footer-grid h4{color:#fff;font-size:14px;margin-bottom:16px;}
+  .footer-grid p{font-size:13px;line-height:1.7;}
+  .footer-grid li{font-size:13px;margin-bottom:10px;}
+  .footer-grid li a:hover{color:#fff;}
+  .footer-logo{font-size:20px;font-weight:800;color:#fff;margin-bottom:12px;}
+  .footer-logo span{color:var(--accent);}
+  .legal-note{font-size:11.5px;color:#8794ab;line-height:1.7;padding:24px 0;max-width:880px;}
+  .bottom-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:#8794ab;}
+
+  /* WHATSAPP FLOAT */
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;
+    background:#25D366;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;z-index:200;
+  }
+
+  @media(max-width:980px){
+    .eq-grid,.product-grid{grid-template-columns:repeat(2,1fr);}
+    .quality-grid,.contact-grid,.why-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .navlinks{display:none;}
+    .menu-toggle{display:block;}
+    .hero .wrap{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="contact-info">
+        <span>✉ sales@dtbterraforce.com</span>
+        <span>☎ +86 21 0000 0000</span>
+      </div>
+      <div class="lang-switch">
+        <select>
+          <option>English</option>
+          <option>Español</option>
+          <option>Русский</option>
+          <option>العربية</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <nav class="mainnav wrap">
+    <a href="#home" class="logo">
+      <span class="name">DTB <span>TERRA FORCE</span></span>
+      <span class="tagline">Aftermarket Heavy Equipment Parts</span>
+    </a>
+    <ul class="navlinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#quality">Quality</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-navy">Get a Quote</a>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow">Aftermarket Replacement Parts</span>
+      <h1>Reliable Aftermarket Parts for Heavy Equipment, Engineered for Performance</h1>
+      <p>DTB Terra Force supplies high-quality aftermarket replacement parts for excavators, wheel loaders and bulldozers &mdash; competitively priced, quality-inspected, and ready to ship worldwide.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Request a Quote</a>
+        <a href="#products" class="btn btn-outline">Browse Products</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="wrap">
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8762a" stroke-width="2"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Licensed Import &amp; Export Co. (Est. 2024)
+    </div>
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8762a" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Quality-Inspected Before Shipment
+    </div>
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8762a" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18 14 14 0 010-18z"/></svg>
+      Worldwide Shipping
+    </div>
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8762a" stroke-width="2"><path d="M3 7h13l4 4v7H3V7z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="17.5" cy="18.5" r="1.5"/></svg>
+      Competitive Direct-Sourcing Pricing
+    </div>
+  </div>
+</div>
+
+<section id="equipment">
+  <div class="wrap">
+    <span class="eyebrow">Shop by Equipment</span>
+    <h2 class="section-title">Parts for Every Machine</h2>
+    <p class="section-sub">Browse our catalog by equipment type to quickly find the parts that fit your fleet.</p>
+    <div class="eq-grid">
+      <div class="eq-card">
+        <div class="icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f3864" stroke-width="1.8"><path d="M3 17h4l3-7h6l4 5v2H3z"/><circle cx="7" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+        </div>
+        <h3>Excavator Parts</h3>
+        <p>Hydraulic, undercarriage &amp; engine parts</p>
+      </div>
+      <div class="eq-card">
+        <div class="icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f3864" stroke-width="1.8"><rect x="3" y="9" width="12" height="7" rx="1"/><circle cx="6" cy="19" r="2"/><circle cx="14" cy="19" r="2"/><path d="M15 11h4l2 3v2h-2"/></svg>
+        </div>
+        <h3>Wheel Loader Parts</h3>
+        <p>Transmission, axle &amp; bucket components</p>
+      </div>
+      <div class="eq-card">
+        <div class="icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f3864" stroke-width="1.8"><path d="M3 16h11l5-6"/><rect x="3" y="16" width="11" height="3"/><circle cx="6" cy="20" r="1.6"/><circle cx="13" cy="20" r="1.6"/></svg>
+        </div>
+        <h3>Bulldozer Parts</h3>
+        <p>Track, blade &amp; final drive parts</p>
+      </div>
+      <div class="eq-card">
+        <div class="icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f3864" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.4-2.3l2-1.5-2-3.4-2.3.9a7 7 0 00-2-1.2L14 2h-4l-.3 2.5a7 7 0 00-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 005 12c0 .8.1 1.6.4 2.3l-2 1.5 2 3.4 2.3-.9c.6.5 1.3.9 2 1.2L10 22h4l.3-2.5c.7-.3 1.4-.7 2-1.2l2.3.9 2-3.4-2-1.5c.3-.7.4-1.5.4-2.3z"/></svg>
+        </div>
+        <h3>Engine &amp; Filters</h3>
+        <p>Engine components, filters &amp; seals</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="wrap">
+    <span class="eyebrow">Featured Parts</span>
+    <h2 class="section-title">Popular Replacement Parts</h2>
+    <p class="section-sub">A sample of our catalog. Each listing includes OEM cross-reference numbers, compatible models and full specifications.</p>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-body">
+          <div class="ref">Ref. No. PC300-7G</div>
+          <h4>Hydraulic Main Pump Assembly</h4>
+          <div class="meta">
+            <div>Fits: 20&ndash;25 Ton Class Excavators</div>
+            <div>MOQ: 1 unit</div>
+          </div>
+          <a href="#contact" class="quote-link">Request Quote &rarr;</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-body">
+          <div class="ref">Ref. No. TR-200-22</div>
+          <h4>Track Roller (Single Flange)</h4>
+          <div class="meta">
+            <div>Fits: 20&ndash;25 Ton Excavator Undercarriages</div>
+            <div>MOQ: 2 units</div>
+          </div>
+          <a href="#contact" class="quote-link">Request Quote &rarr;</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-body">
+          <div class="ref">Ref. No. FK-1R-0750</div>
+          <h4>Engine Filter Kit (Oil + Fuel + Air)</h4>
+          <div class="meta">
+            <div>Fits: 9&ndash;11L Class Diesel Engines</div>
+            <div>MOQ: 5 sets</div>
+          </div>
+          <a href="#contact" class="quote-link">Request Quote &rarr;</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-body">
+          <div class="ref">Ref. No. FD-330-09</div>
+          <h4>Final Drive Assembly</h4>
+          <div class="meta">
+            <div>Fits: 30&ndash;36 Ton Class Excavators</div>
+            <div>MOQ: 1 unit</div>
+          </div>
+          <a href="#contact" class="quote-link">Request Quote &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <div class="products-footer">
+      <a href="#contact" class="btn btn-navy">View Full Catalog &mdash; Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <span class="eyebrow">About Us</span>
+    <h2 class="section-title">Why Buyers Work With DTB Terra Force</h2>
+    <p class="section-sub">Operated by DTB TerraForce Co., Ltd., a licensed import and export company established in 2024, focused on quality aftermarket parts for heavy construction equipment.</p>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="num">01</div>
+        <h3>Licensed Trading Company</h3>
+        <p>Registered and licensed for international trade since 2024, with full import and export documentation for smooth customs clearance.</p>
+      </div>
+      <div class="why-item">
+        <div class="num">02</div>
+        <h3>Competitive Direct Sourcing</h3>
+        <p>We source directly from vetted manufacturing partners, passing significant savings on to you versus OEM dealer pricing &mdash; without compromising fit or function.</p>
+      </div>
+      <div class="why-item">
+        <div class="num">03</div>
+        <h3>Quality Control Process</h3>
+        <p>Every batch is inspected against OEM specifications before shipment, with inspection reports available on request.</p>
+      </div>
+      <div class="why-item">
+        <div class="num">04</div>
+        <h3>Responsive Service</h3>
+        <p>Direct line to a dedicated account contact &mdash; fast quotes, clear lead times, and support after the sale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quality" id="quality">
+  <div class="wrap">
+    <div class="quality-grid">
+      <div>
+        <span class="eyebrow">Quality &amp; Certification</span>
+        <h2 class="section-title">Built to OEM Specifications</h2>
+        <p class="section-sub">We hold our aftermarket parts to strict quality standards so you can trust every shipment.</p>
+        <ul class="quality-list">
+          <li>
+            <div class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div><h4>Incoming Material Inspection</h4><p>Raw materials checked against OEM-grade specifications before production.</p></div>
+          </li>
+          <li>
+            <div class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div><h4>In-Process Quality Checks</h4><p>Dimensional and functional testing at key stages of production.</p></div>
+          </li>
+          <li>
+            <div class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div><h4>Pre-Shipment Inspection</h4><p>Final inspection and packaging check before every container or parcel ships.</p></div>
+          </li>
+          <li>
+            <div class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div><h4>Documentation on Request</h4><p>Inspection reports and export documentation available for every order.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="markets">
+  <div class="wrap">
+    <span class="eyebrow">Global Reach</span>
+    <h2 class="section-title">Markets We Serve</h2>
+    <p class="section-sub">We ship aftermarket parts to construction, mining and infrastructure buyers worldwide.</p>
+    <div class="market-tags">
+      <span>West Africa</span>
+      <span>East Africa</span>
+      <span>Middle East</span>
+      <span>Southeast Asia</span>
+      <span>South Asia</span>
+      <span>Central Asia</span>
+      <span>Latin America</span>
+      <span>Eastern Europe</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Get In Touch</span>
+    <h2 class="section-title">Request a Quote</h2>
+    <p class="section-sub">Tell us what parts you need &mdash; part numbers, model, and quantity &mdash; and we'll respond with pricing and lead time.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <div class="info-row">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f3864" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg></div>
+          <div><h4>Email</h4><p>sales@dtbterraforce.com</p></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f3864" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.95.36 1.88.69 2.77a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.31-1.27a2 2 0 012.11-.45c.89.33 1.82.56 2.77.69A2 2 0 0122 16.92z"/></svg></div>
+          <div><h4>Phone / WhatsApp</h4><p>+86 21 0000 0000</p></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f3864" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>Company</h4><p>DTB TerraForce Co., Ltd. &mdash; Shanghai, China</p></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f3864" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div><h4>Response Time</h4><p>Quotes within 24 hours on business days</p></div>
+        </div>
+      </div>
+      <form class="quote-form" action="mailto:sales@dtbterraforce.com" method="post" enctype="text/plain">
+        <div class="row">
+          <div>
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="John Smith" required>
+          </div>
+          <div>
+            <label>Company</label>
+            <input type="text" name="company" placeholder="Your Company Ltd.">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Email</label>
+            <input type="email" name="email" placeholder="you@company.com" required>
+          </div>
+          <div>
+            <label>Country</label>
+            <input type="text" name="country" placeholder="Country">
+          </div>
+        </div>
+        <div class="full">
+          <label>Part Number(s) / Equipment Model</label>
+          <input type="text" name="parts" placeholder="e.g. 20T Excavator, Hydraulic Pump">
+        </div>
+        <div class="full">
+          <label>Message</label>
+          <textarea name="message" placeholder="Quantity needed, target price, shipping destination..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Inquiry</button>
+        <p class="form-note">This form opens your email client. For a live website, connect it to a form backend (e.g. Formspree) or your CRM inbox.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">DTB <span>TERRA FORCE</span></div>
+        <p>Aftermarket replacement parts for excavators, wheel loaders and bulldozers. Licensed import and export trading company based in Shanghai, China.</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#quality">Quality</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#products">Excavator Parts</a></li>
+          <li><a href="#products">Wheel Loader Parts</a></li>
+          <li><a href="#products">Bulldozer Parts</a></li>
+          <li><a href="#products">Engine &amp; Filters</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>sales@dtbterraforce.com</li>
+          <li>+86 21 0000 0000</li>
+          <li>Shanghai, China</li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal-note">DTB Terra Force / DTB TerraForce Co., Ltd. is an independent supplier of aftermarket replacement parts and is not affiliated with, endorsed by, sponsored by, or in any way officially connected with any original equipment manufacturer (OEM). Equipment brand names, model numbers, and OEM part numbers, where referenced, are the property of their respective owners and are used solely for the purpose of identifying compatibility.</p>
+    <div class="bottom-bar">
+      <span>&copy; 2026 DTB TerraForce Co., Ltd. All rights reserved.</span>
+      <span>Privacy Policy &nbsp;|&nbsp; Trademark Disclaimer</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="#contact" title="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.6 6.3A8 8 0 005 16.7L4 21l4.4-1.1a8 8 0 0011.5-7.2 8 8 0 00-2.3-6.4zM12 19a6.9 6.9 0 01-3.5-1l-.3-.2-2.6.7.7-2.5-.2-.3A7 7 0 1119 12a7 7 0 01-7 7zm3.8-5.2c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1s-.6.7-.8.9-.3.2-.5.1a5.6 5.6 0 01-1.7-1 6.2 6.2 0 01-1.1-1.4c-.1-.2 0-.3.1-.4l.3-.4.2-.3a.5.5 0 000-.5c-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 00-.6.3 2.8 2.8 0 00-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.7 4.3 3.8.6.3 1.1.4 1.4.5a3.4 3.4 0 001.6.1c.5-.1 1.3-.5 1.5-1s.2-.9.1-1c0-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const id=a.getAttribute('href');
+      const el=document.querySelector(id);
+      if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+</script>
+
+</body>
+</html>
